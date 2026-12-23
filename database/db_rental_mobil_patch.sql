@@ -191,10 +191,53 @@ WHERE p.`nik` = '3277010101990001'
 LIMIT 1;
 
 -- -----------------------------------------------------------------------------
--- 5. Query Pengujian Manual (Opsional - jalankan di phpMyAdmin / MySQL CLI)
+-- 5. Tabel Autentikasi (`users`) & Akun Demo (Admin & Customer)
+-- Aman dijalankan ulang; tidak mengubah 4 tabel utama yang sudah ada.
+-- Password akun demo: password (bcrypt)
+-- -----------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `users` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `name` VARCHAR(100) NOT NULL,
+    `email` VARCHAR(100) NOT NULL,
+    `password` VARCHAR(255) NOT NULL,
+    `role` VARCHAR(20) NOT NULL DEFAULT 'customer',
+    `pelanggan_id` INT(10) NULL,
+    `remember_token` VARCHAR(100) NULL,
+    `created_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uq_users_email` (`email`),
+    KEY `idx_users_pelanggan` (`pelanggan_id`),
+    CONSTRAINT `fk_users_pelanggan`
+        FOREIGN KEY (`pelanggan_id`) REFERENCES `pelanggan` (`pelanggan_id`)
+        ON UPDATE CASCADE ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `users` (`name`, `email`, `password`, `role`, `pelanggan_id`)
+SELECT
+    'Administrator RentCar',
+    'admin@rentcar.test',
+    '$2y$10$zn.r2EE5em8P.PPporFVOey.pzH1cdiqAyE8TaOOg6.FapNUjPqse',
+    'admin',
+    NULL
+WHERE NOT EXISTS (SELECT 1 FROM `users` WHERE `email` = 'admin@rentcar.test');
+
+INSERT INTO `users` (`name`, `email`, `password`, `role`, `pelanggan_id`)
+SELECT
+    'Budi Santoso',
+    'customer@rentcar.test',
+    '$2y$10$zn.r2EE5em8P.PPporFVOey.pzH1cdiqAyE8TaOOg6.FapNUjPqse',
+    'customer',
+    (SELECT MIN(`pelanggan_id`) FROM `pelanggan`)
+WHERE NOT EXISTS (SELECT 1 FROM `users` WHERE `email` = 'customer@rentcar.test');
+
+-- -----------------------------------------------------------------------------
+-- 6. Query Pengujian Manual (Opsional - jalankan di phpMyAdmin / MySQL CLI)
 -- -----------------------------------------------------------------------------
 -- SHOW FUNCTION STATUS WHERE Db = 'db_rental_mobil';
 -- SHOW TRIGGERS FROM `db_rental_mobil`;
 -- SELECT HitungBiayaSewa(1, 3) AS biaya_3_hari;
 -- SELECT HitungBiayaSewa(999999, 3) AS uji_mobil_tidak_ada;
 -- SELECT HitungBiayaSewa(NULL, 3) AS uji_null;
+-- SELECT id, name, email, role, pelanggan_id FROM `users`;

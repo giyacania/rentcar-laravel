@@ -109,6 +109,17 @@
                         <span>{{ $item['label'] }}</span>
                     </a>
                 @endforeach
+
+                <div class="mt-5 border-t border-slate-800/80 pt-4">
+                    <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-500">Tampilan Publik</p>
+                    <a href="{{ route('katalog') }}"
+                       class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800/80 hover:text-white">
+                        <svg class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                        <span>Katalog Publik</span>
+                    </a>
+                </div>
             </nav>
 
             <!-- Footer Info -->
@@ -141,16 +152,27 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3">
-                    <span class="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 sm:inline-flex">
-                        {{ \Carbon\Carbon::now()->translatedFormat('l, d F Y') }}
-                    </span>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    @auth
+                        <div class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-3 pr-2 md:flex">
+                            <span class="max-w-[140px] truncate text-xs font-semibold text-slate-700">{{ auth()->user()->name }}</span>
+                            <span class="rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Admin</span>
+                        </div>
+                    @endauth
                     <a href="{{ route('transaksi-sewa.create') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:bg-indigo-700 sm:text-sm">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
                         <span class="hidden sm:inline">Sewa Baru</span>
                     </a>
+                    @auth
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:text-sm">
+                                Keluar
+                            </button>
+                        </form>
+                    @endauth
                 </div>
             </header>
 
