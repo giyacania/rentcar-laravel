@@ -1,156 +1,196 @@
 @extends('layouts.guest')
 
-@section('title', 'Katalog Mobil')
+@section('title', 'Sewa Mobil Harian')
 
 @section('content')
-    <!-- Hero Section -->
-    <section class="mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
-        <div class="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-12">
-            <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                <div class="max-w-2xl">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-indigo-200 ring-1 ring-white/15">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                        Status armada real-time dari db_rental_mobil
-                    </span>
-                    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                        Sewa mobil nyaman, harga transparan.
-                    </h1>
-                    <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                        Pilih unit kendaraan yang tersedia, hitung otomatis biaya sewa lewat MariaDB Function <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs text-indigo-200">HitungBiayaSewa()</code>, dan kelola riwayat perjalananmu dalam satu tempat.
-                    </p>
-                    <div class="mt-6 flex flex-wrap items-center gap-3">
-                        @auth
-                            @if (auth()->user()->isAdmin())
-                                <a href="{{ route('dashboard') }}" class="rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-slate-900 shadow-sm transition hover:bg-indigo-50">
-                                    Buka Dashboard Admin
-                                </a>
-                            @else
-                                <a href="{{ route('customer.sewa.create') }}" class="rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-400">
-                                    Sewa Mobil Sekarang
-                                </a>
-                                <a href="{{ route('customer.sewa.index') }}" class="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
-                                    Lihat Sewa Saya
-                                </a>
-                            @endif
-                        @else
-                            <a href="{{ route('register') }}" class="rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-400">
-                                Daftar &amp; Mulai Sewa
-                            </a>
-                            <a href="{{ route('login') }}" class="rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20">
-                                Sudah Punya Akun? Masuk
-                            </a>
-                        @endauth
-                    </div>
-                </div>
+    <!-- Framed Photo Hero -->
+    <section class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+        <div class="relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-zinc-900 sm:min-h-[420px]">
+            <img src="{{ asset('images/cars/hero-car.jpg') }}"
+                 alt="Armada RentCar"
+                 class="absolute inset-0 h-full w-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/15"></div>
 
-                <!-- Summary Pills -->
-                <div class="grid grid-cols-3 gap-3 sm:min-w-[320px]">
-                    <div class="rounded-2xl bg-white/10 p-4 text-center ring-1 ring-white/15 backdrop-blur">
-                        <p class="text-2xl font-extrabold tabular-nums">{{ $totalMobil }}</p>
-                        <p class="mt-1 text-[11px] font-medium text-slate-300">Total Armada</p>
-                    </div>
-                    <div class="rounded-2xl bg-emerald-500/20 p-4 text-center ring-1 ring-emerald-400/30 backdrop-blur">
-                        <p class="text-2xl font-extrabold tabular-nums text-emerald-300">{{ $mobilTersedia }}</p>
-                        <p class="mt-1 text-[11px] font-medium text-emerald-100">Siap Disewa</p>
-                    </div>
-                    <div class="rounded-2xl bg-white/10 p-4 text-center ring-1 ring-white/15 backdrop-blur">
-                        <p class="text-lg font-extrabold tabular-nums text-indigo-200">{{ $hargaTermurah > 0 ? number_format($hargaTermurah / 1000, 0, ',', '.') . 'K' : '-' }}</p>
-                        <p class="mt-1 text-[11px] font-medium text-slate-300">Mulai / Hari</p>
-                    </div>
-                </div>
+            <div class="relative px-6 pb-16 pt-20 sm:px-10 sm:pb-20">
+                <h1 class="max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                    Sewa mobil harian, tanpa ribet.
+                </h1>
+                <p class="mt-3 max-w-xl text-sm text-zinc-200 sm:text-base">
+                    Pilih kendaraan yang tersedia, atur tanggal sewa, dan langsung berangkat.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- Filter & Grid Armada -->
-    <section class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-        <div class="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h2 class="text-lg font-extrabold text-slate-900">Daftar Armada Mobil</h2>
-                <p class="text-xs text-slate-500">Menampilkan {{ $mobil->count() }} kendaraan</p>
+    <!-- Horizontal Pill Search Bar (Turo-inspired) -->
+    <div class="relative z-20 mx-auto -mt-9 max-w-5xl px-4 sm:px-6">
+        <form action="{{ route('katalog') }}" method="GET"
+              class="flex flex-col divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_10px_35px_rgba(0,0,0,0.08)] lg:flex-row lg:items-center lg:divide-x lg:divide-y-0 lg:rounded-full">
+            @if ($kategori !== '')
+                <input type="hidden" name="kategori" value="{{ $kategori }}">
+            @endif
+            @if ($status !== '')
+                <input type="hidden" name="status" value="{{ $status }}">
+            @endif
+
+            <div class="flex-1 px-4 py-2.5 lg:py-1.5">
+                <label for="search-q" class="block text-[11px] font-semibold text-zinc-500">Cari mobil</label>
+                <input type="text" id="search-q" name="q" value="{{ $q }}"
+                       placeholder="Avanza, Brio, Xpander..."
+                       class="mt-0.5 w-full bg-transparent text-sm font-medium text-zinc-900 placeholder-zinc-400 focus:outline-none">
             </div>
 
-            <form action="{{ route('katalog') }}" method="GET" class="flex flex-wrap gap-2">
-                <input type="text" name="q" value="{{ $q }}" placeholder="Cari merk, model, plat..."
-                       class="min-w-[180px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                <select name="status" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none">
-                    <option value="">Semua Status</option>
-                    <option value="Tersedia" @selected($status === 'Tersedia')>Tersedia</option>
-                    <option value="Disewa" @selected($status === 'Disewa')>Disewa</option>
-                </select>
-                <button type="submit" class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Cari</button>
-                @if ($q !== '' || $status !== '')
-                    <a href="{{ route('katalog') }}" class="rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Reset</a>
+            <div class="px-4 py-2.5 lg:w-44 lg:py-1.5">
+                <label for="search-mulai" class="block text-[11px] font-semibold text-zinc-500">Mulai sewa</label>
+                <input type="date" id="search-mulai" name="tgl_sewa" value="{{ $tglSewa }}"
+                       class="mt-0.5 w-full bg-transparent text-sm font-medium text-zinc-900 focus:outline-none">
+            </div>
+
+            <div class="px-4 py-2.5 lg:w-44 lg:py-1.5">
+                <label for="search-kembali" class="block text-[11px] font-semibold text-zinc-500">Selesai</label>
+                <input type="date" id="search-kembali" name="tgl_kembali" value="{{ $tglKembali }}"
+                       class="mt-0.5 w-full bg-transparent text-sm font-medium text-zinc-900 focus:outline-none">
+            </div>
+
+            <div class="p-2 lg:pl-3 lg:pr-1">
+                <button type="submit" class="w-full rounded-xl bg-zinc-900 px-7 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 lg:w-auto lg:rounded-full">
+                    Cari
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Category Tabs & Car Grid -->
+    <section id="armada" class="mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 lg:px-8">
+        @php
+            $baseQuery = array_filter([
+                'q' => $q,
+                'tgl_sewa' => $tglSewa,
+                'tgl_kembali' => $tglKembali,
+            ]);
+            $tabs = [
+                '' => 'Semua',
+                'mpv' => 'MPV',
+                'city' => 'City Car',
+                'suv' => 'SUV',
+            ];
+            $dateParams = array_filter([
+                'tgl_sewa' => $tglSewa,
+                'tgl_kembali' => $tglKembali,
+            ]);
+        @endphp
+
+        <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-wrap items-center gap-2">
+                @foreach ($tabs as $key => $label)
+                    <a href="{{ route('katalog', array_filter(array_merge($baseQuery, ['kategori' => $key, 'status' => $status]))) }}"
+                       class="rounded-full px-4 py-1.5 text-sm font-medium transition {{ $kategori === $key ? 'bg-zinc-900 text-white' : 'border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400' }}">
+                        {{ $label }}
+                    </a>
+                @endforeach
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-sm">
+                <a href="{{ route('katalog', array_filter(array_merge($baseQuery, ['kategori' => $kategori, 'status' => $status === 'Tersedia' ? '' : 'Tersedia']))) }}"
+                   class="inline-flex items-center gap-2 font-medium {{ $status === 'Tersedia' ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900' }}">
+                    <span class="h-2 w-2 rounded-full {{ $status === 'Tersedia' ? 'bg-emerald-500' : 'bg-zinc-300' }}"></span>
+                    Hanya yang tersedia
+                </a>
+                <span class="text-zinc-300">|</span>
+                <span class="text-zinc-500">{{ $mobil->count() }} mobil</span>
+                @if ($q !== '' || $status !== '' || $kategori !== '' || $tglSewa !== '' || $tglKembali !== '')
+                    <a href="{{ route('katalog') }}" class="font-medium text-zinc-900 underline underline-offset-4 hover:text-zinc-600">Reset</a>
                 @endif
-            </form>
+            </div>
         </div>
 
         @if ($mobil->isEmpty())
-            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-                <p class="text-sm font-semibold text-slate-700">Tidak ada mobil yang cocok dengan pencarian Anda.</p>
-                <a href="{{ route('katalog') }}" class="mt-2 inline-block text-sm font-semibold text-indigo-600 hover:underline">Tampilkan semua armada</a>
+            <div class="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-14 text-center">
+                <p class="text-base font-semibold text-zinc-900">Belum ada mobil yang cocok dengan filter ini.</p>
+                <p class="mt-1 text-sm text-zinc-500">Coba pilih kategori lain atau tampilkan semua kendaraan.</p>
+                <a href="{{ route('katalog') }}" class="mt-5 inline-flex rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800">
+                    Lihat semua mobil
+                </a>
             </div>
         @else
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($mobil as $car)
-                    <div class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md">
-                        <!-- Visual Header -->
-                        <div class="relative flex h-36 items-center justify-center bg-gradient-to-br {{ $car->status === 'Tersedia' ? 'from-indigo-50 via-blue-50 to-slate-100' : 'from-amber-50 via-orange-50 to-slate-100' }}">
-                            <svg class="h-20 w-20 {{ $car->status === 'Tersedia' ? 'text-indigo-500/80' : 'text-amber-500/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M8 17h.01M16 17h.01M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11M4 11h16a1 1 0 011 1v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-5a1 1 0 011-1z" />
-                            </svg>
-                            <span class="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm {{ $car->status === 'Tersedia' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200' : 'bg-amber-50 text-amber-700 ring-1 ring-amber-200' }}">
+                    <article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:border-zinc-300 hover:shadow-md">
+                        <!-- Clean Photo Header -->
+                        <div class="relative aspect-[16/10] overflow-hidden bg-zinc-100">
+                            <img src="{{ $car->image_url }}"
+                                 alt="{{ $car->merk }} {{ $car->model }}"
+                                 loading="lazy"
+                                 class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]">
+                            <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-zinc-800 shadow-sm backdrop-blur">
                                 <span class="h-1.5 w-1.5 rounded-full {{ $car->status === 'Tersedia' ? 'bg-emerald-500' : 'bg-amber-500' }}"></span>
                                 {{ $car->status }}
                             </span>
-                            <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-2 py-0.5 font-mono text-[11px] font-bold text-slate-700 shadow-sm">
-                                {{ $car->plat_nomor }}
-                            </span>
                         </div>
 
-                        <div class="flex flex-1 flex-col justify-between p-5">
+                        <!-- Card Content -->
+                        <div class="flex flex-1 flex-col justify-between p-4">
                             <div>
-                                <div class="flex items-start justify-between gap-2">
-                                    <h3 class="text-lg font-extrabold text-slate-900">{{ $car->merk }} {{ $car->model }}</h3>
-                                    <span class="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-600">{{ $car->tahun }}</span>
+                                <div class="flex items-baseline justify-between gap-2">
+                                    <h2 class="text-base font-semibold text-zinc-900">
+                                        {{ $car->merk }} {{ $car->model }}
+                                    </h2>
+                                    <span class="text-sm tabular-nums text-zinc-500">{{ $car->tahun }}</span>
                                 </div>
-                                <p class="mt-2 text-xl font-extrabold tabular-nums text-indigo-700">
-                                    Rp {{ number_format($car->harga_sewa, 0, ',', '.') }}
-                                    <span class="text-xs font-medium text-slate-500">/ hari</span>
+                                <p class="mt-1 text-xs text-zinc-500">
+                                    {{ $car->category_label }} &middot; {{ $car->seats_label }} &middot; <span class="font-mono">{{ $car->plat_nomor }}</span>
                                 </p>
                             </div>
 
-                            <div class="mt-5">
+                            <div class="mt-4 flex items-center justify-between gap-3 border-t border-zinc-100 pt-3.5">
+                                <p class="tabular-nums">
+                                    <span class="text-base font-bold text-zinc-900">Rp {{ number_format($car->harga_sewa, 0, ',', '.') }}</span>
+                                    <span class="text-xs text-zinc-500">/ hari</span>
+                                </p>
+
                                 @if ($car->status === 'Tersedia')
                                     @auth
                                         @if (auth()->user()->isAdmin())
-                                            <a href="{{ route('transaksi-sewa.create', ['mobil_id' => $car->mobil_id]) }}"
-                                               class="block w-full rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-bold text-white transition hover:bg-indigo-700">
-                                                Buat Transaksi (Admin)
+                                            <a href="{{ route('transaksi-sewa.create', array_merge(['mobil_id' => $car->mobil_id], $dateParams)) }}"
+                                               class="rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800">
+                                                Kelola
                                             </a>
                                         @else
-                                            <a href="{{ route('customer.sewa.create', ['mobil_id' => $car->mobil_id]) }}"
-                                               class="block w-full rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-bold text-white transition hover:bg-indigo-700">
-                                                Sewa Sekarang
+                                            <a href="{{ route('customer.sewa.create', array_merge(['mobil_id' => $car->mobil_id], $dateParams)) }}"
+                                               class="rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800">
+                                                Sewa
                                             </a>
                                         @endif
                                     @else
                                         <a href="{{ route('login') }}"
-                                           class="block w-full rounded-xl bg-indigo-600 py-2.5 text-center text-sm font-bold text-white transition hover:bg-indigo-700">
-                                            Masuk untuk Sewa
+                                           class="rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800">
+                                            Sewa
                                         </a>
                                     @endauth
                                 @else
-                                    <button type="button" disabled
-                                            class="block w-full cursor-not-allowed rounded-xl bg-slate-100 py-2.5 text-center text-sm font-semibold text-slate-400">
-                                        Sedang Disewa
-                                    </button>
+                                    <span class="text-xs font-medium text-zinc-400">Sedang disewa</span>
                                 @endif
                             </div>
                         </div>
-                    </div>
+                    </article>
                 @endforeach
             </div>
         @endif
+
+        <!-- Quiet 3-Column Info Row -->
+        <div class="mt-16 grid grid-cols-1 gap-8 border-t border-zinc-200 pt-10 md:grid-cols-3">
+            <div>
+                <h3 class="text-sm font-semibold text-zinc-900">Tarif transparan per hari</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-500">Harga sewa tertera jelas di setiap unit dan dihitung otomatis sesuai lama penyewaan.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-zinc-900">Ketersediaan real-time</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-500">Unit yang sedang dipakai langsung ditandai agar tidak terjadi jadwal bentrok.</p>
+            </div>
+            <div>
+                <h3 class="text-sm font-semibold text-zinc-900">Bukti transaksi siap cetak</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-zinc-500">Setiap pemesanan tersimpan rapi di akunmu dan dapat dicetak sebagai nota resmi.</p>
+            </div>
+        </div>
     </section>
 @endsection

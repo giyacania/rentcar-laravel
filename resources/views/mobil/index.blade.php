@@ -9,8 +9,8 @@
         <div class="flex flex-col gap-3 border-b border-slate-100 p-5 lg:flex-row lg:items-center lg:justify-between">
             <form action="{{ route('mobil.index') }}" method="GET" class="flex flex-1 flex-wrap gap-2 lg:max-w-xl">
                 <input type="text" name="q" value="{{ $q }}" placeholder="Cari plat nomor, merk, model, atau tahun..."
-                       class="min-w-[200px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                <select name="status" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                       class="min-w-[200px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
+                <select name="status" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                     <option value="">Semua Status</option>
                     <option value="Tersedia" @selected($status === 'Tersedia')>Tersedia</option>
                     <option value="Disewa" @selected($status === 'Disewa')>Disewa</option>
@@ -21,7 +21,7 @@
                 @endif
             </form>
 
-            <a href="{{ route('mobil.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+            <a href="{{ route('mobil.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -75,7 +75,7 @@
                             </td>
                             <td class="whitespace-nowrap px-6 py-3.5 text-right">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="{{ route('mobil.edit', $item) }}" class="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Edit</a>
+                                    <a href="{{ route('mobil.edit', $item) }}" class="rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200">Edit</a>
                                     <form action="{{ route('mobil.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus mobil {{ addslashes($item->merk . ' ' . $item->model . ' (' . $item->plat_nomor . ')') }}?')">
                                         @csrf
                                         @method('DELETE')

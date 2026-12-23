@@ -13,7 +13,7 @@
                 <div>
                     <label for="pelanggan_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Pelanggan <span class="text-rose-500">*</span></label>
                     <select id="pelanggan_id" name="pelanggan_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('pelanggan_id') border-rose-400 @enderror">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('pelanggan_id') border-rose-400 @enderror">
                         <option value="">-- Pilih Pelanggan --</option>
                         @foreach ($pelanggan as $p)
                             <option value="{{ $p->pelanggan_id }}" @selected((string) old('pelanggan_id') === (string) $p->pelanggan_id)>
@@ -27,7 +27,7 @@
                 <div>
                     <label for="mobil_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Mobil (Prioritas Tersedia) <span class="text-rose-500">*</span></label>
                     <select id="mobil_id" name="mobil_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('mobil_id') border-rose-400 @enderror">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('mobil_id') border-rose-400 @enderror">
                         <option value="" data-harga="0" data-status="">-- Pilih Mobil --</option>
                         @php $selectedMobil = old('mobil_id', request('mobil_id')); @endphp
                         @foreach ($mobil as $m)
@@ -48,7 +48,7 @@
                 <div>
                     <label for="petugas_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Petugas Pelayanan <span class="text-rose-500">*</span></label>
                     <select id="petugas_id" name="petugas_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('petugas_id') border-rose-400 @enderror">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('petugas_id') border-rose-400 @enderror">
                         <option value="">-- Pilih Petugas --</option>
                         @foreach ($petugas as $pt)
                             <option value="{{ $pt->petugas_id }}" @selected((string) old('petugas_id') === (string) $pt->petugas_id)>
@@ -63,21 +63,21 @@
                     <div>
                         <label for="tgl_sewa" class="mb-1.5 block text-sm font-semibold text-slate-700">Tanggal Sewa <span class="text-rose-500">*</span></label>
                         <input type="date" id="tgl_sewa" name="tgl_sewa" value="{{ old('tgl_sewa', date('Y-m-d')) }}" required
-                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('tgl_sewa') border-rose-400 @enderror">
+                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('tgl_sewa') border-rose-400 @enderror">
                         @error('tgl_sewa') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
                         <label for="tgl_kembali" class="mb-1.5 block text-sm font-semibold text-slate-700">Tanggal Kembali <span class="text-rose-500">*</span></label>
                         <input type="date" id="tgl_kembali" name="tgl_kembali" value="{{ old('tgl_kembali', date('Y-m-d', strtotime('+1 day'))) }}" required
-                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('tgl_kembali') border-rose-400 @enderror">
+                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('tgl_kembali') border-rose-400 @enderror">
                         @error('tgl_kembali') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                     <a href="{{ route('transaksi-sewa.index') }}" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</a>
-                    <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Simpan Transaksi</button>
+                    <button type="submit" class="rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800">Simpan Transaksi</button>
                 </div>
             </form>
         </div>
@@ -99,14 +99,14 @@
                 <div class="border-t border-slate-200 pt-3">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-slate-700">Total Estimasi</span>
-                        <span id="previewTotal" class="text-lg font-extrabold tabular-nums text-indigo-700">Rp 0</span>
+                        <span id="previewTotal" class="text-lg font-extrabold tabular-nums text-zinc-900">Rp 0</span>
                     </div>
                 </div>
             </div>
 
-            <div class="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-xs text-indigo-800">
+            <div class="mt-4 rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5 text-xs text-zinc-700">
                 <p class="font-semibold">Automasi Database Aktif:</p>
-                <ul class="mt-1 list-inside list-disc space-y-1 text-indigo-700">
+                <ul class="mt-1 list-inside list-disc space-y-1 text-zinc-900">
                     <li>Sewa di hari yang sama dihitung minimal <strong>1 hari</strong>.</li>
                     <li>Trigger <code class="font-mono">update_status_mobil_disewa</code> mengubah status mobil menjadi <strong>Disewa</strong>.</li>
                 </ul>

@@ -83,8 +83,11 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Toyota Avanza');
+        $response->assertSee('Toyota');
+        $response->assertSee('Avanza');
         $response->assertSee('Tersedia');
+        $response->assertSee('images/cars/hero-car.jpg');
+        $response->assertSee('images/cars/avanza.jpg');
     }
 
     public function test_guest_is_redirected_from_dashboard_to_login(): void

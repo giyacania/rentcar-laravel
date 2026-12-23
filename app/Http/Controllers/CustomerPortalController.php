@@ -19,6 +19,9 @@ class CustomerPortalController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
         $status = trim((string) $request->query('status', ''));
+        $kategori = strtolower(trim((string) $request->query('kategori', '')));
+        $tglSewa = trim((string) $request->query('tgl_sewa', ''));
+        $tglKembali = trim((string) $request->query('tgl_kembali', ''));
 
         $mobil = Mobil::query()
             ->when($q !== '', function ($query) use ($q) {
@@ -37,11 +40,34 @@ class CustomerPortalController extends Controller
             ->orderBy('model')
             ->get();
 
+        $kategoriMap = [
+            'mpv' => 'MPV',
+            'city' => 'City Car',
+            'suv' => 'SUV',
+        ];
+
+        if (isset($kategoriMap[$kategori])) {
+            $target = $kategoriMap[$kategori];
+            $mobil = $mobil->filter(fn (Mobil $car) => $car->category_label === $target)->values();
+        } else {
+            $kategori = '';
+        }
+
         $totalMobil = (int) Mobil::count();
         $mobilTersedia = (int) Mobil::where('status', 'Tersedia')->count();
         $hargaTermurah = (int) (Mobil::min('harga_sewa') ?? 0);
 
-        return view('katalog.index', compact('mobil', 'q', 'status', 'totalMobil', 'mobilTersedia', 'hargaTermurah'));
+        return view('katalog.index', compact(
+            'mobil',
+            'q',
+            'status',
+            'kategori',
+            'tglSewa',
+            'tglKembali',
+            'totalMobil',
+            'mobilTersedia',
+            'hargaTermurah',
+        ));
     }
 
     public function index(Request $request): View|RedirectResponse

@@ -14,7 +14,7 @@
                 <div>
                     <label for="pelanggan_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Pelanggan <span class="text-rose-500">*</span></label>
                     <select id="pelanggan_id" name="pelanggan_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                         @foreach ($pelanggan as $p)
                             <option value="{{ $p->pelanggan_id }}" @selected((string) old('pelanggan_id', $transaksi->pelanggan_id) === (string) $p->pelanggan_id)>
                                 {{ $p->nama_pelanggan }} — NIK: {{ $p->nik }}
@@ -27,7 +27,7 @@
                 <div>
                     <label for="mobil_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Mobil <span class="text-rose-500">*</span></label>
                     <select id="mobil_id" name="mobil_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                         @foreach ($mobil as $m)
                             @php $isCurrent = (int) $m->mobil_id === (int) $transaksi->mobil_id; @endphp
                             <option value="{{ $m->mobil_id }}"
@@ -44,7 +44,7 @@
                 <div>
                     <label for="petugas_id" class="mb-1.5 block text-sm font-semibold text-slate-700">Petugas Pelayanan <span class="text-rose-500">*</span></label>
                     <select id="petugas_id" name="petugas_id" required
-                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                            class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                         @foreach ($petugas as $pt)
                             <option value="{{ $pt->petugas_id }}" @selected((string) old('petugas_id', $transaksi->petugas_id) === (string) $pt->petugas_id)>
                                 {{ $pt->nama_petugas }} ({{ $pt->jabatan }})
@@ -58,21 +58,21 @@
                     <div>
                         <label for="tgl_sewa" class="mb-1.5 block text-sm font-semibold text-slate-700">Tanggal Sewa <span class="text-rose-500">*</span></label>
                         <input type="date" id="tgl_sewa" name="tgl_sewa" value="{{ old('tgl_sewa', $transaksi->tgl_sewa->format('Y-m-d')) }}" required
-                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                         @error('tgl_sewa') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
 
                     <div>
                         <label for="tgl_kembali" class="mb-1.5 block text-sm font-semibold text-slate-700">Tanggal Kembali <span class="text-rose-500">*</span></label>
                         <input type="date" id="tgl_kembali" name="tgl_kembali" value="{{ old('tgl_kembali', $transaksi->tgl_kembali->format('Y-m-d')) }}" required
-                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                         @error('tgl_kembali') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                     <a href="{{ route('transaksi-sewa.index') }}" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</a>
-                    <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Perbarui Transaksi</button>
+                    <button type="submit" class="rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800">Perbarui Transaksi</button>
                 </div>
             </form>
         </div>
@@ -91,7 +91,7 @@
                 <div class="border-t border-slate-200 pt-3">
                     <div class="flex items-center justify-between">
                         <span class="font-bold text-slate-700">Total Estimasi</span>
-                        <span id="previewTotal" class="text-lg font-extrabold tabular-nums text-indigo-700">Rp {{ number_format($transaksi->total_bayar, 0, ',', '.') }}</span>
+                        <span id="previewTotal" class="text-lg font-extrabold tabular-nums text-zinc-900">Rp {{ number_format($transaksi->total_bayar, 0, ',', '.') }}</span>
                     </div>
                 </div>
             </div>

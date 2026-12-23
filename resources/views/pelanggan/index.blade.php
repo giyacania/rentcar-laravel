@@ -9,14 +9,14 @@
         <div class="flex flex-col gap-3 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <form action="{{ route('pelanggan.index') }}" method="GET" class="flex flex-1 gap-2 sm:max-w-md">
                 <input type="text" name="q" value="{{ $q }}" placeholder="Cari nama, NIK, no. HP, atau alamat..."
-                       class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                       class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                 <button type="submit" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cari</button>
                 @if ($q !== '')
                     <a href="{{ route('pelanggan.index') }}" class="rounded-xl px-3 py-2 text-sm font-medium text-slate-500 hover:text-slate-700">Reset</a>
                 @endif
             </form>
 
-            <a href="{{ route('pelanggan.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+            <a href="{{ route('pelanggan.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -52,7 +52,7 @@
                             </td>
                             <td class="whitespace-nowrap px-6 py-3.5 text-right">
                                 <div class="inline-flex items-center gap-2">
-                                    <a href="{{ route('pelanggan.edit', $item) }}" class="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Edit</a>
+                                    <a href="{{ route('pelanggan.edit', $item) }}" class="rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200">Edit</a>
                                     <form action="{{ route('pelanggan.destroy', $item) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus pelanggan {{ addslashes($item->nama_pelanggan) }}?')">
                                         @csrf
                                         @method('DELETE')

@@ -13,7 +13,7 @@
             <div>
                 <label for="nama_petugas" class="mb-1.5 block text-sm font-semibold text-slate-700">Nama Petugas <span class="text-rose-500">*</span></label>
                 <input type="text" id="nama_petugas" name="nama_petugas" value="{{ old('nama_petugas', $petugas->nama_petugas) }}" maxlength="100" required
-                       class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('nama_petugas') border-rose-400 @enderror">
+                       class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('nama_petugas') border-rose-400 @enderror">
                 @error('nama_petugas') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
             </div>
 
@@ -21,7 +21,7 @@
                 <div>
                     <label for="jabatan" class="mb-1.5 block text-sm font-semibold text-slate-700">Jabatan <span class="text-rose-500">*</span></label>
                     <input type="text" id="jabatan" name="jabatan" value="{{ old('jabatan', $petugas->jabatan) }}" maxlength="50" list="jabatanOptions" required
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('jabatan') border-rose-400 @enderror">
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('jabatan') border-rose-400 @enderror">
                     <datalist id="jabatanOptions">
                         <option value="Admin">
                         <option value="Operator">
@@ -34,14 +34,14 @@
                 <div>
                     <label for="no_hp" class="mb-1.5 block text-sm font-semibold text-slate-700">Nomor HP <span class="text-rose-500">*</span></label>
                     <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp', $petugas->no_hp) }}" maxlength="15" required
-                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 @error('no_hp') border-rose-400 @enderror">
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/15 @error('no_hp') border-rose-400 @enderror">
                     @error('no_hp') <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                 <a href="{{ route('petugas.index') }}" class="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">Batal</a>
-                <button type="submit" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700">Perbarui Petugas</button>
+                <button type="submit" class="rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800">Perbarui Petugas</button>
             </div>
         </form>
     </div>

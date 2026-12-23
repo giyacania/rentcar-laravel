@@ -11,7 +11,7 @@
             <p class="mt-0.5 text-2xl font-extrabold tabular-nums text-slate-900">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700">UDF: HitungBiayaSewa()</span>
+            <span class="rounded-full bg-zinc-100 px-3 py-1 font-semibold text-zinc-900">UDF: HitungBiayaSewa()</span>
             <span class="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700">Trigger: update_status_mobil_disewa</span>
         </div>
     </div>
@@ -20,8 +20,8 @@
         <div class="flex flex-col gap-3 border-b border-slate-100 p-5 lg:flex-row lg:items-center lg:justify-between">
             <form action="{{ route('transaksi-sewa.index') }}" method="GET" class="flex flex-1 flex-wrap gap-2 lg:max-w-xl">
                 <input type="text" name="q" value="{{ $q }}" placeholder="Cari ID sewa, pelanggan, mobil, plat, petugas..."
-                       class="min-w-[200px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                <select name="status" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                       class="min-w-[200px] flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
+                <select name="status" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/15">
                     <option value="">Semua Status Mobil</option>
                     <option value="Disewa" @selected($statusMobil === 'Disewa')>Disewa</option>
                     <option value="Tersedia" @selected($statusMobil === 'Tersedia')>Tersedia</option>
@@ -32,7 +32,7 @@
                 @endif
             </form>
 
-            <a href="{{ route('transaksi-sewa.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+            <a href="{{ route('transaksi-sewa.create') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -101,7 +101,7 @@
                                         </form>
                                     @endif
                                     <a href="{{ route('transaksi-sewa.show', $row->sewa_id) }}" class="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">Nota</a>
-                                    <a href="{{ route('transaksi-sewa.edit', $row->sewa_id) }}" class="rounded-lg bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100">Edit</a>
+                                    <a href="{{ route('transaksi-sewa.edit', $row->sewa_id) }}" class="rounded-lg bg-zinc-100 px-2.5 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200">Edit</a>
                                     <form action="{{ route('transaksi-sewa.destroy', $row->sewa_id) }}" method="POST" onsubmit="return confirm('Hapus transaksi #{{ $row->sewa_id }}? Status mobil akan dikembalikan menjadi Tersedia.')">
                                         @csrf
                                         @method('DELETE')

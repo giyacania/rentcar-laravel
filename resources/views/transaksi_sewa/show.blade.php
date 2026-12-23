@@ -13,7 +13,7 @@
                     <p class="text-xs text-slate-500">Bukti Transaksi Rental Mobil</p>
                 </div>
                 <div class="sm:text-right">
-                    <p class="font-mono text-sm font-bold text-indigo-700">NO. SEWA #{{ str_pad($transaksi->sewa_id, 5, '0', STR_PAD_LEFT) }}</p>
+                    <p class="font-mono text-sm font-bold text-zinc-900">NO. SEWA #{{ str_pad($transaksi->sewa_id, 5, '0', STR_PAD_LEFT) }}</p>
                     <p class="mt-1 text-xs text-slate-500">Tanggal Sewa: {{ $transaksi->tgl_sewa->translatedFormat('d F Y') }}</p>
                     <div class="mt-2">
                         @if ($transaksi->mobil->status === 'Tersedia')
@@ -68,12 +68,12 @@
                 </table>
             </div>
 
-            <div class="mt-6 flex items-center justify-between rounded-2xl bg-indigo-50 px-6 py-4">
+            <div class="mt-6 flex items-center justify-between rounded-2xl bg-zinc-100 px-6 py-4">
                 <div>
-                    <p class="text-xs font-semibold text-indigo-700">Total Bayar</p>
-                    <p class="text-[11px] text-indigo-600/80">Dihitung via MariaDB Function <code class="font-mono">HitungBiayaSewa({{ $transaksi->mobil_id }}, {{ $transaksi->lama_sewa }})</code></p>
+                    <p class="text-xs font-semibold text-zinc-900">Total Bayar</p>
+                    <p class="text-[11px] text-zinc-600/80">Dihitung via MariaDB Function <code class="font-mono">HitungBiayaSewa({{ $transaksi->mobil_id }}, {{ $transaksi->lama_sewa }})</code></p>
                 </div>
-                <p class="text-2xl font-extrabold tabular-nums text-indigo-900">
+                <p class="text-2xl font-extrabold tabular-nums text-zinc-900">
                     Rp {{ number_format($transaksi->total_bayar, 0, ',', '.') }}
                 </p>
             </div>
@@ -83,7 +83,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" onclick="window.print()" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cetak Nota</button>
-                    <a href="{{ route('transaksi-sewa.edit', $transaksi) }}" class="rounded-xl bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100">Edit</a>
+                    <a href="{{ route('transaksi-sewa.edit', $transaksi) }}" class="rounded-xl bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-900 hover:bg-zinc-200">Edit</a>
                     @if ($transaksi->mobil->status === 'Disewa' && $isLatestForMobil)
                         <form action="{{ route('transaksi-sewa.selesai', $transaksi->sewa_id) }}" method="POST" onsubmit="return confirm('Tandai transaksi selesai dan kembalikan mobil menjadi Tersedia?')">
                             @csrf
